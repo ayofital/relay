@@ -34,17 +34,19 @@ The only new parts are `: number` and `: string`:
 - `minutes: number` means "`minutes` must be a number".
 - `): string` after the brackets means "this function gives back a string".
 
-Now TypeScript reports the mistake **before the program ever runs**. The message looks like this:
+Now TypeScript reports the mistake **before the program ever runs**. This is real output from TypeScript 7:
 
 ```
-index.ts:5:9 - error TS2345: Argument of type 'string' is not assignable to parameter of type 'number'.
+src/main.ts(5,9): error TS2345: Argument of type 'string' is not assignable to parameter of type 'number'.
 ```
+
+In your terminal, it may look slightly different and more colourful, like `src/main.ts:5:9 - error TS2345: ...`. It's the same information either way.
 
 **How to read it:**
 
 | Part | Meaning |
 | --- | --- |
-| `index.ts:5:9` | File, line 5, character 9: exactly where to look |
+| `src/main.ts(5,9)` | File, line 5, character 9: exactly where to look |
 | `error TS2345` | The error's ID number. You can search for it online. |
 | `Argument of type 'string'` | You passed in a string (`'ten'`) |
 | `is not assignable to parameter of type 'number'` | ...but the function said it needs a number |
@@ -53,10 +55,12 @@ index.ts:5:9 - error TS2345: Argument of type 'string' is not assignable to para
 
 ## How TypeScript runs
 
-Node and browsers run JavaScript, not TypeScript. So there are two separate jobs:
+There are two separate jobs, done by two separate programs:
 
 1. **Checking:** a program called `tsc` (the TypeScript compiler) reads your `.ts` files and reports type errors.
-2. **Running:** the types are removed, and what's left is plain JavaScript that Node runs.
+2. **Running:** Node 24 can run a `.ts` file directly: `node src/main.ts`. It deletes the types and runs what's left as plain JavaScript.
+
+**Node does not check your types.** We tested this: with the `bakeFor('ten')` mistake in the file, `tsc` reported the error and failed, but `node` ran the program anyway, with no complaint at all. So you must run `tsc` yourself, and later CI will run it on every push.
 
 Remember this split: **types are checked before the program runs, then thrown away.** They don't exist while the program is running. This will matter later, when data arrives from the internet and nothing has checked it.
 
