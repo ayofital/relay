@@ -1,0 +1,15 @@
+# Dependencies: reinstalled from package-lock.json
+node_modules/
+
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+
+# Generated output
+dist/
+coverage/
+*.log
+
+# Private planning document, not for the public repo
+docs/build-brief.md
