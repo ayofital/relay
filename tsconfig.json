@@ -1,0 +1,45 @@
+// TypeScript settings for Relay.
+// This file allows comments (normal JSON doesn't).
+// Every option: https://www.typescriptlang.org/tsconfig
+{
+  "compilerOptions": {
+    // --- What we're running on ---
+
+    // The JavaScript features TypeScript assumes exist. Node 24 supports all of ES2024.
+    "target": "es2024",
+    // How imports and exports work: follow Node's own rules, reading "type": "module" in package.json.
+    "module": "nodenext",
+    // Load type definitions for Node's built-ins (process, Buffer, node:fs...).
+    // They come from the @types/node package, which must be installed.
+    "types": ["node"],
+
+    // --- How the code is run ---
+
+    // Only check types; never write out .js files. Node 24 runs .ts files directly.
+    "noEmit": true,
+    // Allow imports to end in .ts (import { x } from './x.ts'), which is what Node expects.
+    "allowImportingTsExtensions": true,
+    // Ban TypeScript features Node can't simply delete when it runs a .ts file (enum, namespace...).
+    "erasableSyntaxOnly": true,
+    // Make you write `import type` for imports that are only types, so Node knows it can drop them.
+    "verbatimModuleSyntax": true,
+
+    // --- Strictness: catch mistakes early ---
+
+    // Turn on all the main strict checks, including null and undefined checks.
+    "strict": true,
+    // Reading array[i] or object[key] may be undefined, so you must check before using it.
+    "noUncheckedIndexedAccess": true,
+    // Every path through a function that returns a value must return one.
+    "noImplicitReturns": true,
+    // A `case` in a switch must end with break or return, not fall into the next case by accident.
+    "noFallthroughCasesInSwitch": true,
+
+    // --- Speed ---
+
+    // Don't type-check the .d.ts files inside node_modules; trust the package authors.
+    "skipLibCheck": true
+  },
+  // Which folders TypeScript checks: your code and your tests.
+  "include": ["src", "test"]
+}
