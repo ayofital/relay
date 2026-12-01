@@ -9,9 +9,9 @@
     "target": "es2024",
     // How imports and exports work: follow Node's own rules, reading "type": "module" in package.json.
     "module": "nodenext",
-    // Load type definitions for Node's built-ins (process, Buffer, node:fs...).
-    // They come from the @types/node package, which must be installed.
-    "types": ["node"],
+    // Load type definitions that aren't imported: Node's built-ins (process, Buffer, node:fs...)
+    // and Mocha's describe and it. They come from @types/node and @types/mocha.
+    "types": ["node", "mocha"],
 
     // --- How the code is run ---
 
