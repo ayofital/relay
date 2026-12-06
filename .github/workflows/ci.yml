@@ -1,0 +1,37 @@
+# CI: on every push and pull request, GitHub runs the same checks you run locally.
+# If any step fails, the run goes red and the commit is marked as failing.
+# Docs: https://docs.github.com/en/actions/writing-workflows/workflow-syntax-for-github-actions
+name: CI
+
+# When to run: pushes to main, and every pull request.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# The workflow only needs to read the code, nothing more.
+permissions:
+  contents: read
+
+jobs:
+  check:
+    # A fresh Linux machine from GitHub, thrown away after the run.
+    runs-on: ubuntu-latest
+    steps:
+      # Download your repo onto that machine.
+      - uses: actions/checkout@v5
+
+      # Install the Node version written in .nvmrc, and cache npm downloads between runs.
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      # Install exactly what package-lock.json lists. Fails if it doesn't match package.json.
+      - run: npm ci
+
+      # The same four checks you run locally, in order from fastest to slowest.
+      - run: npm run format:check
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
