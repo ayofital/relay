@@ -14,14 +14,22 @@
     "doc": "docs"
   },
   "scripts": {
-    "test": "mocha"
+    "test": "mocha",
+    "typecheck": "tsc",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@types/chai": "^5.2.3",
     "@types/mocha": "^10.0.10",
     "@types/node": "^24.19.4",
     "chai": "^6.3.0",
+    "eslint": "^10.16.0",
     "mocha": "^12.0.3",
-    "typescript": "~6.0"
+    "prettier": "^3.10.2",
+    "typescript": "~6.0",
+    "typescript-eslint": "^8.74.0"
   }
 }
