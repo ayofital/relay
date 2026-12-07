@@ -1,0 +1,4 @@
+{
+  // VS Code suggests installing these when someone opens this project.
+  "recommendations": ["esbenp.prettier-vscode", "dbaeumer.vscode-eslint"]
+}

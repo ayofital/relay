@@ -1,0 +1,21 @@
+{
+  // Settings for this project only. They override your user settings while this folder is open.
+
+  // Indent with 2 spaces, the same as Prettier and .editorconfig.
+  "editor.tabSize": 2,
+  "editor.insertSpaces": true,
+  // Don't guess the indent from the file's current content; always use the settings above.
+  "editor.detectIndentation": false,
+
+  // When you save (Ctrl + S), Prettier tidies the layout of the file.
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+
+  // Match .gitattributes: LF line endings, and a newline at the end of every file.
+  "files.eol": "\n",
+  "files.insertFinalNewline": true,
+  "files.trimTrailingWhitespace": true,
+
+  // Use the project's TypeScript version (6.0), not the one bundled with VS Code.
+  "typescript.tsdk": "node_modules/typescript/lib"
+}
