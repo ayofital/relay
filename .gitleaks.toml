@@ -1,0 +1,9 @@
+# gitleaks settings for Relay. gitleaks looks for secrets (passwords, API keys, tokens)
+# in files and in git history, and CI fails if it finds one.
+# Docs: https://github.com/gitleaks/gitleaks#configuration
+title = "Relay gitleaks config"
+
+# Start from gitleaks' built-in rules, which already know the shape of
+# hundreds of secret types (GitHub tokens, AWS keys, database URLs with passwords...).
+[extend]
+useDefault = true
