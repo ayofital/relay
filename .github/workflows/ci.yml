@@ -37,7 +37,8 @@ jobs:
       - run: npm test
 
   secrets:
-    # Scans the code and the whole git history for passwords, API keys and tokens.
+    # Scans new commits for passwords, API keys and tokens: the pushed commits on a push,
+    # and all of the PR's commits on a pull request.
     # Runs alongside the check job, not after it.
     runs-on: ubuntu-latest
     # On a pull request, gitleaks lists the PR's commits, which needs read access to pull requests.
@@ -45,7 +46,8 @@ jobs:
       contents: read
       pull-requests: read
     steps:
-      # fetch-depth: 0 downloads every commit, not just the latest, so old commits get scanned too.
+      # fetch-depth: 0 downloads every commit, not just the latest, so gitleaks can see
+      # all the commits it needs to scan.
       - uses: actions/checkout@v5
         with:
           fetch-depth: 0
